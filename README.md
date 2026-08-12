@@ -10,7 +10,7 @@ Texts you a short catering/banquet inbox briefing at 9am, noon, and ~7pm ET.
   auto-responses, so those don't falsely count as "answered").
 - Flags anything unanswered 3+ days as "at risk of losing the business."
 - Sends the whole thing to Claude to write a short, texting-length summary.
-- Texts it to the owner's phone via Twilio.
+- Emails it to the owner via the same Microsoft 365 connection (no separate service needed).
 
 Each briefing (morning/noon/evening) is tuned to emphasize what's relevant for
 that time of day — overnight activity in the morning, what's new since the
@@ -36,11 +36,12 @@ environment variables once each account is set up. Set these in
 | `MS_CLIENT_ID` | Same app registration |
 | `MS_CLIENT_SECRET` | Same app registration |
 | `MAILBOX_ADDRESS` | The catering inbox address (e.g. catering@zazzos.com) |
-| `ANTHROPIC_API_KEY` | console.anthropic.com — API key |
-| `TWILIO_ACCOUNT_SID` | Twilio console |
-| `TWILIO_AUTH_TOKEN` | Twilio console |
-| `TWILIO_FROM_NUMBER` | The Twilio number that sends the text |
-| `OWNER_PHONE_NUMBER` | Where the briefing gets sent |
+| `ANTHROPIC_API_KEY` | console.anthropic.com — API key (already set ✅) |
+| `OWNER_EMAIL` | Where the briefing gets sent |
+
+Note: the Microsoft app registration needs **Mail.Send** (application) permission
+in addition to Mail.Read, since the briefing now goes out through the same
+mailbox connection rather than a separate texting service.
 
 Optional tuning:
 
@@ -54,10 +55,10 @@ Optional tuning:
 
 This is the piece flagged for later — Anthropic's Claude can't click through
 your Microsoft 365 admin console for you. Broadly: register an app in Azure
-AD, grant it the `Mail.Read` **application** permission (admin consent
-required), and — recommended — scope it to just the catering mailbox with an
-Application Access Policy so it can't read any other inbox. Happy to walk
-through this step-by-step whenever you're ready to do it live.
+AD, grant it `Mail.Read` and `Mail.Send` **application** permissions (admin
+consent required), and — recommended — scope it to just the catering mailbox
+with an Application Access Policy so it can't touch any other inbox. Happy to
+walk through this step-by-step whenever you're ready to do it live.
 
 ## A quick note on the 9am/12pm/7pm schedule
 
